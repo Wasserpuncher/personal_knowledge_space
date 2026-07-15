@@ -21,7 +21,7 @@ Ensure you have **Python 3.x** installed on your machine.
 ### Steps
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/personal_knowledge_space.git
+   git clone https://github.com/Wasserpuncher/personal_knowledge_space.git
    cd personal_knowledge_space
 
 
