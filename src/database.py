@@ -1,7 +1,10 @@
 import sqlite3
+from pathlib import Path
 
 class Database:
     def __init__(self, db_path="data/knowledge_space.db"):
+        if db_path == "data/knowledge_space.db":
+            Path(db_path).parent.mkdir(parents=True, exist_ok=True)
         self.conn = sqlite3.connect(db_path)
         self.create_table()
 
@@ -23,4 +26,6 @@ class Database:
         self.conn.execute(query, (title, content, parent_id))
         self.conn.commit()
     
-    # Weitere Funktionen, wie Abruf von Notizen und Löschoperationen
+    def get_all_notes(self):
+        cursor = self.conn.execute("SELECT id, title, content, parent_id FROM notes ORDER BY id")
+        return [dict(zip(("id", "title", "content", "parent_id"), row)) for row in cursor]
